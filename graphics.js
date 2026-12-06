@@ -26,13 +26,13 @@ function caveFloor(x,y,tx,ty){rpx(x,y,32,32,"#343847");for(let i=0;i<13;i++){let
 function rockWall(x,y,tx,ty){rpx(x,y,32,32,"#222733");for(let j=0;j<3;j++)for(let i=-1;i<4;i++){let xx=i*12+(j%2)*6,yy=j*11,l=Math.max(0,xx),rr=Math.min(32,xx+11);if(rr<=l)continue;let c=["#4b4e60","#57586b","#626276"][hash(tx+i,ty+j,8)%3];rpx(x+l,y+yy,rr-l,9,c);rpx(x+l,y+yy,rr-l,1,"#77798b");rpx(x+l,y+yy+8,rr-l,1,"#363a49");if(rr-l>5)rpx(x+l+2,y+yy+3,3,1,"#777487")}rpx(x,y+29,32,3,"#262b39")}
 function water(x,y,tx,ty){rpx(x,y,32,32,"#31566a");rpx(x,y,32,2,"#4d8490");for(let i=0;i<7;i++){let a=(hash(tx,ty,i)+Math.floor(clock/220))%24,b=(i*5+3)%30;rpx(x+a,y+b,7,1,i%2?"#72aeb0":"#4a899b");rpx(x+a+1,y+b+1,4,1,"#3d7487")}}
 function tree(x,y){oval(x+2,y+22,29,9,"#344c36");rpx(x+13,y+17,7,12,"#513c33");rpx(x+14,y+18,3,10,"#a27b4e");rpx(x+17,y+23,2,6,"#79543b");oval(x+1,y+1,30,24,"#283f36");oval(x+2,y+1,27,21,"#3b6544");oval(x+4,y+2,18,16,"#537b48");oval(x+9,y,15,12,"#638b4b");oval(x+13,y+7,16,15,"#416d47");oval(x+4,y+9,14,13,"#48734a");for(let i=0;i<24;i++){let a=hash(x,y,i)%24+4,b=hash(y,x,i+24)%17+3;if((a-16)**2/144+(b-11)**2/100<.85)rpx(x+a,y+b,2,1,i%3===0?"#8fa35e":i%3===1?"#6c8e51":"#31583e")}rpx(x+8,y+5,5,1,"#9baf6b")}
-function house(x,y){oval(x-1,y+25,34,7,"#354b38");rpx(x+4,y+11,24,18,"#49393a");rpx(x+5,y+12,22,15,"#c4ae82");rpx(x+6,y+13,3,14,"#7d5a43");rpx(x+23,y+13,3,14,"#7d5a43");rpx(x+5,y+23,22,2,"#80654a");poly(x,y,[[0,13],[15,0],[18,0],[32,13],[32,16],[0,16]],"#4e343a");poly(x,y,[[2,12],[16,1],[30,12],[30,14],[2,14]],"#9b5145");for(let j=3;j<=12;j+=3){let l=Math.max(3,16-j),rr=Math.min(29,16+j);rpx(x+l,y+j,rr-l,1,"#c17b58");for(let i=l+3;i<rr;i+=6)rpx(x+i,y+j+1,1,2,"#713d3b")}rpx(x+2,y+14,28,2,"#623d3b");rpx(x+12,y+18,8,11,"#614331");rpx(x+13,y+19,6,10,"#382e31");rpx(x+17,y+24,1,1,"#e0ba6f");rpx(x+6,y+18,5,5,"#493e3b");rpx(x+7,y+19,3,3,"#92b0ae");rpx(x+21,y+18,5,5,"#493e3b");rpx(x+22,y+19,3,3,"#e2c27b")}
+function house(x,y){if(externalHouse(x,y))return;oval(x-1,y+25,34,7,"#354b38");rpx(x+4,y+11,24,18,"#49393a");rpx(x+5,y+12,22,15,"#c4ae82");rpx(x+6,y+13,3,14,"#7d5a43");rpx(x+23,y+13,3,14,"#7d5a43");rpx(x+5,y+23,22,2,"#80654a");poly(x,y,[[0,13],[15,0],[18,0],[32,13],[32,16],[0,16]],"#4e343a");poly(x,y,[[2,12],[16,1],[30,12],[30,14],[2,14]],"#9b5145");for(let j=3;j<=12;j+=3){let l=Math.max(3,16-j),rr=Math.min(29,16+j);rpx(x+l,y+j,rr-l,1,"#c17b58");for(let i=l+3;i<rr;i+=6)rpx(x+i,y+j+1,1,2,"#713d3b")}rpx(x+2,y+14,28,2,"#623d3b");rpx(x+12,y+18,8,11,"#614331");rpx(x+13,y+19,6,10,"#382e31");rpx(x+17,y+24,1,1,"#e0ba6f");rpx(x+6,y+18,5,5,"#493e3b");rpx(x+7,y+19,3,3,"#92b0ae");rpx(x+21,y+18,5,5,"#493e3b");rpx(x+22,y+19,3,3,"#e2c27b")}
 function stairs(x,y){rpx(x+2,y+2,28,28,"#232734");rpx(x+2,y+2,28,3,"#858692");for(let i=0;i<6;i++){rpx(x+5,y+6+i*4,22,3,"#77798a");rpx(x+5,y+8+i*4,22,1,"#4b4d60")}rpx(x+2,y+5,3,25,"#535668");rpx(x+27,y+5,3,25,"#535668")}
-function baseTile(t,x,y,g,tx,ty,map){let isRoad=g&&t!=="#"&&t!=="~"&&(tx===7||ty===4||ty===8);if(g){if(isRoad)road(x,y,tx,ty);else grass(x,y,tx,ty)}else caveFloor(x,y,tx,ty);if(t==="#"&&!g)rockWall(x,y,tx,ty);if(t==="~")water(x,y,tx,ty);if(t===">"||t==="<")stairs(x,y)}
+function baseTile(t,x,y,g,tx,ty,map){if(externalGround(t,x,y,g,tx,ty))return;let isRoad=g&&t!=="#"&&t!=="~"&&(tx===7||ty===4||ty===8);if(g){if(isRoad)road(x,y,tx,ty);else grass(x,y,tx,ty)}else caveFloor(x,y,tx,ty);if(t==="#"&&!g)rockWall(x,y,tx,ty);if(t==="~")water(x,y,tx,ty);if(t===">"||t==="<")stairs(x,y)}
 function sceneLayer(map,g){let cached=terrainCache.get(map);if(cached)return cached;let canvas=document.createElement("canvas");canvas.width=map.rows[0].length*32;canvas.height=map.rows.length*32;let previous=paint;paint=canvas.getContext("2d");map.rows.forEach((row,y)=>[...row].forEach((t,x)=>baseTile(t,x*32,y*32,g,x,y,map)));paint=previous;terrainCache.set(map,canvas);return canvas}
 
 /* Original character art at a native 32px grid; monster art at 96px. */
-function person(x,y,npc=false,walk=false){
+function person(x,y,npc=false,walk=false){if(externalPerson(x,y,npc,walk))return;
  const dir=npc?"front":facing[1]<0?"back":facing[0]?"side":"front",flip=!npc&&facing[0]<0,bob=walk&&step%2?1:0;
  x=Math.round(x);y=Math.round(y);oval(x+6,y+27,20,5,"#303d38");
  const R=(a,b,w,h,c)=>rpx(x+(flip?32-a-w:a),y+b-bob,w,h,c);
@@ -132,7 +132,7 @@ function monsterArt(type){
  }
  paint=previous;monsterCache.set(type,cv);return cv;
 }
-function drawEnemyArt(e,x,y,size){const canvas=monsterArt(enemyKey(e));paint.imageSmoothingEnabled=false;paint.drawImage(canvas,Math.round(x),Math.round(y),size,size)}
+function drawEnemyArt(e,x,y,size){if(externalEnemy(e,x,y,size))return;const canvas=monsterArt(enemyKey(e));paint.imageSmoothingEnabled=false;paint.drawImage(canvas,Math.round(x),Math.round(y),size,size)}
 
 function torch(x,y){rpx(x+14,y+15,4,10,"#76503e");rpx(x+12,y+12,8,5,"#59443e");let f=Math.floor(clock/120)%3;poly(x,y,[[12,13],[11,8],[15,3+f],[17,6],[20,4+f],[21,12],[17,16]],"#d86b3e");poly(x,y,[[14,13],[14,9],[17,6+f],[19,12],[17,15]],"#f5c66e")}
 function glow(x,y,r){let grad=paint.createRadialGradient(x,y,1,x,y,r);grad.addColorStop(0,"rgba(255,174,80,.23)");grad.addColorStop(1,"rgba(255,174,80,0)");paint.fillStyle=grad;paint.fillRect(x-r,y-r,r*2,r*2)}
@@ -140,3 +140,43 @@ function drawBattle(){for(let y=0;y<VH;y++){let c=y<25?"#1b2031":y<100?"#282c41"
 function drawScene(now=0){clock=now;paint=ctx;ctx.clearRect(0,0,VW,VH);if(fight){drawBattle();return}let map=m(),g=map.theme==="village",px=p.x*32,py=p.y*32,walking=false;if(motion){let a=Math.min(1,Math.max(0,(now-motion.start)/125));px=motion.x+(px-motion.x)*a;py=motion.y+(py-motion.y)*a;walking=a<1;if(!walking)motion=null}let cx=Math.round(Math.max(0,Math.min(map.rows[0].length*32-VW,px+16-VW/2))),cy=Math.round(Math.max(0,Math.min(map.rows.length*32-VH,py+16-VH/2)));rpx(0,0,VW,VH,"#252a35");ctx.drawImage(sceneLayer(map,g),-cx,-cy);let objects=[],lights=[];map.rows.forEach((row,y)=>[...row].forEach((t,x)=>{let xx=x*32-cx,yy=y*32-cy,k=key(x,y);if(xx<-32||yy<-32||xx>VW+32||yy>VH+32)return;if(t==="~")water(xx,yy,x,y);if(t==="#"&&g)objects.push({y:yy+30,draw:()=>tree(xx,yy)});if(t==="h")objects.push({y:yy+30,draw:()=>house(xx,yy)});if(!g&&t==="#"&&hash(x,y,55)%13===0&&map.rows[y+1]?.[x]&&map.rows[y+1][x]!=="#"){objects.push({y:yy+24,draw:()=>torch(xx,yy)});lights.push([xx+16,yy+12])}if(map.npcs?.[k])objects.push({y:yy+30,draw:()=>person(xx,yy,true)});if(map.enemies?.[k]&&!p.defeated.includes(id(x,y)))objects.push({y:yy+29,draw:()=>{let e=D.monsters[map.enemies[k]],type=enemyKey(e),size=type==="guardian"?36:32;oval(xx+4,yy+25,24,5,"#262d39");drawEnemyArt(e,xx+(32-size)/2,yy+30-size+(type==="bat"?Math.round(Math.sin(clock/180)*2)-4:0),size)}});if(map.chests?.[k])objects.push({y:yy+25,draw:()=>{pixel(art.chest,xx,yy+4,2);if(p.opened.includes(id(x,y)))rpx(xx+6,yy+10,20,8,"#382e32")}})}));objects.push({y:py-cy+30,draw:()=>person(Math.round(px-cx),Math.round(py-cy),false,walking)});objects.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());if(!g){rpx(0,0,VW,VH,"rgba(14,18,32,.12)");lights.forEach(([x,y])=>glow(x,y,67))}}
 function frame(now){drawScene(now);requestAnimationFrame(frame)}
 function render(){const map=m();$("stats").innerHTML="";const title=document.createElement("div");title.className="location";title.textContent=map.name+"　Lv."+p.lv;$("stats").appendChild(title);for(const [label,value,max,cls] of [["HP",p.hp,p.maxHp,"hp"],["MP",p.mp,p.maxMp,"mp"],["EXP",p.xp,p.lv*12,"xp"]]){const row=document.createElement("div");row.className="meter";const text=document.createElement("span");text.textContent=label+" "+value+"/"+max;const bar=document.createElement("i");const fill=document.createElement("b");fill.className=cls;fill.style.width=Math.max(0,Math.min(100,100*value/max))+"%";bar.appendChild(fill);row.appendChild(text);row.appendChild(bar);$("stats").appendChild(row)}const info=document.createElement("div");info.className="inventory";info.textContent="攻撃 "+p.atk+"　金貨 "+p.gold+"　薬草 "+p.potions;$("stats").appendChild(info);$("log").textContent=notice;$("battle").hidden=!fight;$("controls").hidden=!!fight;$("enemy").textContent=fight?fight.e.name+"　HP "+fight.hp+"/"+fight.e.hp:"";document.querySelectorAll("[data-dir],#interact,#heal,#save,#load").forEach(b=>b.disabled=!!fight);drawScene(performance.now())}
+
+
+const externalSprites={};
+function initExternalSprites(){
+ for(const [name,uri] of Object.entries(RPG_ASSET_DATA)){
+  const img=new Image();
+  img.onload=()=>{if(img.naturalWidth===RPG_ASSET_META[name].w&&img.naturalHeight===RPG_ASSET_META[name].h){externalSprites[name]=img;terrainCache.clear();}};
+  img.onerror=()=>{console.warn("Asset fallback:",name)};
+  img.src=uri;
+ }
+}
+function sheetFrame(name,col,row,frame,x,y,w,h,flip=false){
+ const img=externalSprites[name];if(!img)return false;
+ paint.imageSmoothingEnabled=false;
+ if(flip){paint.save();paint.translate(Math.round(x)+w,Math.round(y));paint.scale(-1,1);paint.drawImage(img,col*frame,row*frame,frame,frame,0,0,w,h);paint.restore()}
+ else paint.drawImage(img,col*frame,row*frame,frame,frame,Math.round(x),Math.round(y),w,h);
+ return true;
+}
+function externalPerson(x,y,npc,walk){
+ const dir=npc?0:facing[1]<0?1:facing[0]?2:0;
+ const col=Math.floor(clock/(walk?100:167))%(walk?6:4);
+ return sheetFrame(npc?"npc":"hero",col,dir+(walk?3:0),32,x,y,32,32,!npc&&facing[0]<0);
+}
+function externalEnemy(e,x,y,size){
+ const name=enemyKey(e),frame=name==="guardian"?64:32;
+ return sheetFrame(name,Math.floor(clock/167)%4,0,frame,x,y,size,size);
+}
+function externalGround(t,x,y,g,tx,ty){
+ if(t==="~"||t===">"||t==="<")return false;
+ const road=g&&t!=="#"&&(tx===7||ty===4||ty===8);
+ const col=!g&&t==="#"?4:road?hash(tx,ty,2)%4:hash(tx,ty,2)%8;
+ const row=!g&&t==="#"||road?3:0;
+ return sheetFrame(g?"village":"dungeon",col,row,32,x,y,32,32);
+}
+function externalHouse(x,y){
+ const img=externalSprites.house;if(!img)return false;
+ paint.imageSmoothingEnabled=false;
+ // Current map has one blocking cell for this building. Keep it within that footprint.
+ paint.drawImage(img,Math.round(x),Math.round(y),32,32);return true;
+}
